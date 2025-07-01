@@ -1,0 +1,120 @@
+import { Component, OnInit, OnDestroy } from '@angular/core';
+import { NgxEditorModule } from 'ngx-editor';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+import { Editor, Toolbar } from 'ngx-editor';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { environment } from '../../environments/environment';
+import { Router } from '@angular/router'; 
+
+@Component({
+  selector: 'app-addservice',
+  standalone: true,
+  imports: [CommonModule, NgxEditorModule, FormsModule],
+  templateUrl: './addservice.html',
+  styleUrl: './addservice.css'
+})
+export class Addservice implements OnInit, OnDestroy {
+  editor!: Editor;
+  htmlContent = '';
+  heading = '';
+  imagePreview: string | null = null;
+  selectedFile: File | null = null;
+
+  loading = false;
+  showSuccess = false;
+
+
+  constructor(private http: HttpClient, private router: Router) {}
+
+  toolbar: Toolbar = [
+    ['bold', 'italic', 'underline', 'strike'],
+    ['code', 'blockquote'],
+    ['ordered_list', 'bullet_list'],
+    ['link'],
+    ['text_color'],
+    ['align_left', 'align_center', 'align_right', 'align_justify'],
+  ];
+
+  ngOnInit(): void {
+    this.editor = new Editor({
+      history: true,
+      keyboardShortcuts: true,
+      inputRules: true,
+    });
+  }
+
+  ngOnDestroy(): void {
+    this.editor.destroy();
+  }
+
+  onFileChange(event: any): void {
+    const file = event.target.files[0];
+    if (file) {
+      this.selectedFile = file;
+
+      const reader = new FileReader();
+      reader.onload = () => {
+        this.imagePreview = reader.result as string;
+      };
+      reader.readAsDataURL(file);
+    }
+  }
+
+  removeImage(): void {
+    this.imagePreview = null;
+    this.selectedFile = null;
+    const fileInput = document.getElementById('imageUpload') as HTMLInputElement;
+    if (fileInput) {
+      fileInput.value = '';
+    }
+  }
+
+  submitService(): void {
+    const token = localStorage.getItem('auth_token');
+    if (!token) {
+      alert('User not authenticated!');
+      return;
+    }
+
+    const formData = new FormData();
+    formData.append('title', this.heading);
+    formData.append('content', this.htmlContent);
+    if (this.selectedFile) {
+      formData.append('image', this.selectedFile);
+    }
+
+    const headers = new HttpHeaders({
+      Authorization: `Bearer ${token}`
+    });
+
+    this.loading = true;
+
+    this.http.post<any>(`${environment.apiUrl}/services`, formData, { headers })
+    .subscribe({
+      next: (res) => {
+        this.loading = false;
+        this.showSuccess = true;
+
+        // Reset form
+        this.heading = '';
+        this.htmlContent = '';
+        this.removeImage();
+
+        
+        setTimeout(() => {
+          this.showSuccess = false;
+          this.router.navigate(['/services']); 
+        }, 1500);
+      },
+      error: (err) => {
+        this.loading = false;
+        console.error('Error submitting service:', err);
+        alert('Something went wrong ❌');
+      }
+    });
+  }
+
+
+
+}
