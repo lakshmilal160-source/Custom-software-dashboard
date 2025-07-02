@@ -1,0 +1,95 @@
+<div class="page-wrapper">
+  <div class="page-content">
+    <div class="container-xxl mt-3">
+      <div class="row justify-content-center">
+        <div class="col-md-12 col-lg-12">
+          <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+              <h4 class="card-title mb-0">Portfolio</h4>
+              <a class="btn btn-sm btn-blue" [routerLink]="['/addportfolio']">
+                <i class="las la-plus"></i> Add Portfolio
+              </a> 
+            </div>
+
+            <div class="card-body pt-0">
+              <div class="table-responsive">
+                <table class="table table-striped mb-0">
+                  <thead class="bg-black">
+                    <tr>
+                      <th>Image</th>
+                      <th>Title</th>
+                      <th>Description</th>
+                      <th>Project Link</th>
+                      <th class="text-end">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+
+
+                    <tr *ngIf="portfolios.length === 0 && !loading">
+                      <td colspan="6" class="text-center text-muted py-4">
+                        <i class="las la-tools fs-2"></i> No portfolios  available.
+                      </td>
+                    </tr>
+
+
+                    <tr *ngFor="let p of portfolios">
+                      <td>
+                        <img
+                        *ngIf="p.image"
+                        [src]="environment.assetsUrl + p.image"
+                        alt="portfolio"
+                        class="rounded thumb-md"
+                        style="width: 100px; height: 80px; object-fit: cover"
+                        />
+                      </td>
+                      <td>{{ p.title }}</td>
+                      <td>{{ p.description }}</td>
+                      <td>
+                        <a *ngIf="p.project_link" [href]="p.project_link" target="_blank">Visit link here</a>
+                      </td>
+                      <td class="text-end">
+                        <a class="btn btn-sm btn-blue me-2" [routerLink]="['/editportfolio', p.id]">
+                          <i class="las la-pen"></i> Edit
+                        </a> 
+                        <button class="btn btn-sm btn-danger" (click)="deletePortfolio(p.id)">
+                          <i class="las la-trash-alt"></i> Delete
+                        </button> 
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div *ngIf="loading" class="text-center my-3">
+                <div class="spinner-border text-primary" role="status">
+                  <span class="visually-hidden">Loading...</span>
+                </div>
+              </div>
+
+
+              <!-- Pagination -->
+              <div class="d-flex justify-content-between align-items-center mt-3">
+                <button
+                class="btn btn-sm btn-blue"
+                [disabled]="currentPage === 1"
+                (click)="goToPage(currentPage - 1)"
+                >
+                Previous
+              </button>
+              <span>Page {{ currentPage }} of {{ lastPage }}</span>
+              <button
+              class="btn btn-sm btn-blue"
+              [disabled]="currentPage === lastPage"
+              (click)="goToPage(currentPage + 1)"
+              >
+              Next
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+</div>

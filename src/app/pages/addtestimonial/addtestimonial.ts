@@ -55,7 +55,13 @@ export class Addtestimonial {
     }
   }
 
+
   submitTestimonial() {
+    if (!this.formData.name.trim() || !this.formData.message.trim() || !this.selectedImage) {
+      Swal.fire('Validation Error', 'Name, Message, and Image are required.', 'warning');
+      return;
+    }
+
     this.loading = true;
     const token = localStorage.getItem('auth_token');
     const headers = new HttpHeaders().set('Authorization', `Bearer ${token}`);
@@ -64,9 +70,7 @@ export class Addtestimonial {
     data.append('name', this.formData.name);
     data.append('designation', this.formData.designation);
     data.append('message', this.formData.message);
-    if (this.selectedImage) {
-      data.append('image', this.selectedImage);
-    }
+    data.append('image', this.selectedImage);
 
     this.http.post(`${environment.apiUrl}/testimonials`, data, { headers }).subscribe({
       next: (res) => {
@@ -75,11 +79,11 @@ export class Addtestimonial {
         this.formData = { name: '', designation: '', message: '' };
         this.selectedImage = null;
         this.imagePreview = null;
-        this.resetFileInput(); 
+        this.resetFileInput();
 
         setTimeout(() => {
           this.showSuccess = false;
-          this.router.navigate(['/testimonials']); 
+          this.router.navigate(['/testimonials']);
         }, 1500);
       },
       error: (err) => {
@@ -89,5 +93,9 @@ export class Addtestimonial {
       }
     });
   }
+
+
+
+
 }
 

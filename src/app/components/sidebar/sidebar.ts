@@ -11,6 +11,8 @@ import { RouterModule } from '@angular/router';
 })
 export class Sidebar {
 
+  isMenuOpen = false;
+
   constructor(private router: Router) {}
 
   logout() {
@@ -18,4 +20,24 @@ export class Sidebar {
     localStorage.removeItem('auth_user');
     this.router.navigate(['/login']);
   }
+
+
+  toggleMenu() {
+    this.isMenuOpen = !this.isMenuOpen;
+  }
+
+  closeMenu() {
+    this.isMenuOpen = false;
+  }
+
+  toggleSidebar() {
+    const sidebar = document.querySelector('.startbar');
+    const overlay = document.querySelector('.startbar-overlay');
+
+    sidebar?.classList.toggle('startbar-visible');
+    overlay?.classList.toggle('d-block');
+  }
+
+
+  
 }

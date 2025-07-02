@@ -63,6 +63,24 @@ export const routes: Routes = [
     canActivate: [authGuard]
   },
 
+  {
+    path: 'portfolio',
+    loadComponent: () => import('./pages/portfolio/portfolio').then(m => m.Portfolio),
+    canActivate: [authGuard]
+  },
+
+  {
+    path: 'addportfolio',
+    loadComponent: () => import('./pages/addportfolio/addportfolio').then(m => m.Addportfolio),
+    canActivate: [authGuard]
+  },
+
+  {
+    path: 'editportfolio/:id',
+    loadComponent: () => import('./pages/editportfolio/editportfolio').then(m => m.Editportfolio),
+    canActivate: [authGuard]
+  },
+
 
   {
     path: '**',

@@ -17,6 +17,7 @@ export class Testimonials implements OnInit {
   testimonials: any[] = [];
   currentPage = 1;
   lastPage = 1;
+  loading = false;
 
   constructor(private http: HttpClient) {}
 
@@ -25,6 +26,9 @@ export class Testimonials implements OnInit {
   }
 
   fetchTestimonials(page: number = 1) {
+
+    this.loading = true;
+
     const token = localStorage.getItem('auth_token');
     const headers = new HttpHeaders().set('Authorization', `Bearer ${token}`);
     const params = new HttpParams().set('page', page.toString());
@@ -34,9 +38,11 @@ export class Testimonials implements OnInit {
         this.testimonials = res.data;
         this.currentPage = res.current_page;
         this.lastPage = res.last_page;
+        this.loading = false;
       },
       error: (err) => {
         console.error('Failed to load testimonials:', err);
+        this.loading = false;
       }
     });
   }

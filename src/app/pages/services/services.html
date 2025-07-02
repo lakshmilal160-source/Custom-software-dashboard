@@ -4,67 +4,74 @@
                 <div class="row justify-content-center">
                     <div class="col-md-12 col-lg-12">
                         <div class="card">
-                         <div class="card-header d-flex justify-content-between align-items-center">
-                          <h4 class="card-title mb-0">Our Services</h4>
-                          <a 
-                          class="btn btn-sm btn-blue" 
-                          [routerLink]="['/addservice']"
-                          >
-                          <i class="las la-plus"></i> Add Services
-                      </a>
+                           <div class="card-header d-flex justify-content-between align-items-center">
+                              <h4 class="card-title mb-0">Our Services</h4>
+                              <a 
+                              class="btn btn-sm btn-blue" 
+                              [routerLink]="['/addservice']"
+                              >
+                              <i class="las la-plus"></i> Add Services
+                          </a>
+                      </div>
+
+
+
+                      <div class="card-body pt-0">
+                        <div class="table-responsive">
+
+
+                            <table class="table table-striped mb-0">
+                                <thead class="bg-black">
+                                    <tr>
+                                        <th>Image</th>
+                                        <th>Title</th>
+                                        <th>Description</th>
+                                        <th class="text-end">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr *ngFor="let service of services">
+                                        <td>
+                                            <img
+                                            [src]="environment.assetsUrl + service.image_url"
+                                            alt="service image"
+                                            class="rounded-circle thumb-md me-1 d-inline"
+                                            style="width: 60px; height: 60px; object-fit: cover"
+                                            />
+                                        </td>
+                                        <td>{{ service.title }}</td>
+                                        <td [innerHTML]="service.content"></td>
+
+                                        <td class="text-end">
+                                            <a 
+                                            class="btn btn-sm btn-blue me-2"
+                                            [routerLink]="['/editservice', service.id]"
+                                            >
+                                            <i class="las la-pen"></i> Edit
+                                        </a>
+                                        <button 
+                                        class="btn btn-sm btn-danger"
+                                        (click)="deleteService(service.id)">
+                                        <i class="las la-trash-alt"></i> Delete
+                                    </button>
+
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+
+                </div>
+
+                <div *ngIf="loading" class="text-center my-3">
+                    <div class="spinner-border text-primary" role="status">
+                      <span class="visually-hidden">Loading...</span>
                   </div>
+              </div>
 
 
-
-                  <div class="card-body pt-0">
-                    <div class="table-responsive">
-
-
-                        <table class="table table-striped mb-0">
-                            <thead class="bg-black">
-                                <tr>
-                                    <th>Image</th>
-                                    <th>Title</th>
-                                    <th>Description</th>
-                                    <th class="text-end">Actions</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr *ngFor="let service of services">
-                                    <td>
-                                        <img
-                                        [src]="environment.assetsUrl + service.image_url"
-                                        alt="service image"
-                                        class="rounded-circle thumb-md me-1 d-inline"
-                                        style="width: 60px; height: 60px; object-fit: cover"
-                                        />
-                                    </td>
-                                    <td>{{ service.title }}</td>
-                                    <td [innerHTML]="service.content"></td>
-
-                                    <td class="text-end">
-                                        <a 
-                                        class="btn btn-sm btn-blue me-2"
-                                        [routerLink]="['/editservice', service.id]"
-                                        >
-                                        <i class="las la-pen"></i> Edit
-                                    </a>
-                                    <button 
-                                    class="btn btn-sm btn-danger"
-                                    (click)="deleteService(service.id)">
-                                    <i class="las la-trash-alt"></i> Delete
-                                </button>
-
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-
-
-            </div>
-
-            <!-- Pagination -->
-            <div class="d-flex justify-content-between align-items-center mt-3">
+              <!-- Pagination -->
+              <div class="d-flex justify-content-between align-items-center mt-3">
                 <button
                 class="btn btn-sm btn-blue"
                 [disabled]="currentPage === 1"

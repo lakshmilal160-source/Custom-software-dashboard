@@ -6,6 +6,8 @@ import { Editor, Toolbar } from 'ngx-editor';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { environment } from '../../environments/environment';
 import { Router } from '@angular/router'; 
+import Swal from 'sweetalert2';
+
 
 @Component({
   selector: 'app-addservice',
@@ -70,27 +72,42 @@ export class Addservice implements OnInit, OnDestroy {
     }
   }
 
-  submitService(): void {
-    const token = localStorage.getItem('auth_token');
-    if (!token) {
-      alert('User not authenticated!');
-      return;
-    }
+submitService(): void {
+  if (!this.heading.trim() || !this.htmlContent.trim() || !this.selectedFile) {
+    let missingFields = [];
 
-    const formData = new FormData();
-    formData.append('title', this.heading);
-    formData.append('content', this.htmlContent);
-    if (this.selectedFile) {
-      formData.append('image', this.selectedFile);
-    }
+    if (!this.heading.trim()) missingFields.push('Title');
+    if (!this.htmlContent.trim()) missingFields.push('Content');
+    if (!this.selectedFile) missingFields.push('Image');
 
-    const headers = new HttpHeaders({
-      Authorization: `Bearer ${token}`
+    Swal.fire({
+      icon: 'warning',
+      title: 'Missing Fields!',
+      html: `Please fill out the following field(s): <b> <br> ${missingFields.join(', ')}</b>`,
+      confirmButtonText: 'OK',
     });
 
-    this.loading = true;
+    return;
+  }
 
-    this.http.post<any>(`${environment.apiUrl}/services`, formData, { headers })
+  const token = localStorage.getItem('auth_token');
+  if (!token) {
+    Swal.fire('Error!', 'User not authenticated!', 'error');
+    return;
+  }
+
+  const formData = new FormData();
+  formData.append('title', this.heading);
+  formData.append('content', this.htmlContent);
+  formData.append('image', this.selectedFile);
+
+  const headers = new HttpHeaders({
+    Authorization: `Bearer ${token}`
+  });
+
+  this.loading = true;
+
+  this.http.post<any>(`${environment.apiUrl}/services`, formData, { headers })
     .subscribe({
       next: (res) => {
         this.loading = false;
@@ -101,19 +118,19 @@ export class Addservice implements OnInit, OnDestroy {
         this.htmlContent = '';
         this.removeImage();
 
-        
         setTimeout(() => {
           this.showSuccess = false;
-          this.router.navigate(['/services']); 
+          this.router.navigate(['/services']);
         }, 1500);
       },
       error: (err) => {
         this.loading = false;
+        Swal.fire('Error!', 'Something went wrong while submitting service.', 'error');
         console.error('Error submitting service:', err);
-        alert('Something went wrong ❌');
       }
     });
-  }
+}
+
 
 
 

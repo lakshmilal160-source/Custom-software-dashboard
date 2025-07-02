@@ -20,6 +20,7 @@ export class Services implements OnInit {
   services: any[] = [];
   currentPage = 1;
   lastPage = 1;
+  loading = false;
 
   constructor(private http: HttpClient) {}
 
@@ -28,6 +29,7 @@ export class Services implements OnInit {
   }
 
   fetchServices(page: number = 1) {
+    this.loading = true;
     const token = localStorage.getItem('auth_token');
     const headers = new HttpHeaders().set('Authorization', `Bearer ${token}`);
     const params = new HttpParams().set('page', page.toString());
@@ -40,46 +42,48 @@ export class Services implements OnInit {
 
         this.currentPage = res.current_page;
         this.lastPage = res.last_page;
+        this.loading = false;
       },
       error: (err) => {
         console.error('Failed to load services:', err);
+        this.loading = false;
       }
     });
   }
 
-deleteService(serviceId: number) {
-  Swal.fire({
-    title: 'Are you sure?',
-    text: 'This service and its image will be permanently deleted.',
-    icon: 'warning',
-    showCancelButton: true,
-    confirmButtonColor: '#d33',
-    cancelButtonColor: '#3085d6',
-    confirmButtonText: 'Yes, delete it!'
-  }).then((result) => {
-    if (result.isConfirmed) {
-      const token = localStorage.getItem('auth_token');
-      const headers = new HttpHeaders().set('Authorization', `Bearer ${token}`);
+  deleteService(serviceId: number) {
+    Swal.fire({
+      title: 'Are you sure?',
+      text: 'This service and its image will be permanently deleted.',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonColor: '#d33',
+      cancelButtonColor: '#3085d6',
+      confirmButtonText: 'Yes, delete it!'
+    }).then((result) => {
+      if (result.isConfirmed) {
+        const token = localStorage.getItem('auth_token');
+        const headers = new HttpHeaders().set('Authorization', `Bearer ${token}`);
 
-      this.http.delete<any>(`${environment.apiUrl}/services/${serviceId}`, { headers }).subscribe({
-        next: (res) => {
-          this.services = this.services.filter(service => service.id !== serviceId);
+        this.http.delete<any>(`${environment.apiUrl}/services/${serviceId}`, { headers }).subscribe({
+          next: (res) => {
+            this.services = this.services.filter(service => service.id !== serviceId);
 
-          Swal.fire({
-            title: 'Deleted!',
-            text: 'The service was successfully deleted.',
-            icon: 'success',
-            timer: 1500,
-            showConfirmButton: false
-          });
-        },
-        error: (err) => {
-          Swal.fire('Error', 'Failed to delete the service.', 'error');
-        }
-      });
-    }
-  });
-}
+            Swal.fire({
+              title: 'Deleted!',
+              text: 'The service was successfully deleted.',
+              icon: 'success',
+              timer: 1500,
+              showConfirmButton: false
+            });
+          },
+          error: (err) => {
+            Swal.fire('Error', 'Failed to delete the service.', 'error');
+          }
+        });
+      }
+    });
+  }
 
 
   goToPage(page: number) {

@@ -24,13 +24,20 @@
                     </tr>
                   </thead>
                   <tbody>
+
+                    <tr *ngIf="testimonials.length === 0 && !loading">
+                      <td colspan="6" class="text-center text-muted py-4">
+                        <i class="las la-tools fs-2"></i> No Testimonials are available.
+                      </td>
+                    </tr>
+
                     <tr *ngFor="let t of testimonials">
                       <td>
                         <img
-                          [src]="environment.assetsUrl + t.image_url"
-                          alt="user"
-                          class="rounded-circle thumb-md me-1 d-inline"
-                          style="width: 60px; height: 60px; object-fit: cover"
+                        [src]="environment.assetsUrl + t.image_url"
+                        alt="user"
+                        class="rounded-circle thumb-md me-1 d-inline"
+                        style="width: 60px; height: 60px; object-fit: cover"
                         />
                       </td>
                       <td>{{ t.name }}</td>
@@ -49,28 +56,35 @@
                 </table>
               </div>
 
+              <div *ngIf="loading" class="text-center my-3">
+                <div class="spinner-border text-primary" role="status">
+                  <span class="visually-hidden">Loading...</span>
+                </div>
+              </div>
+
+
               <!-- Pagination -->
               <div class="d-flex justify-content-between align-items-center mt-3">
                 <button
-                  class="btn btn-sm btn-blue"
-                  [disabled]="currentPage === 1"
-                  (click)="goToPage(currentPage - 1)"
+                class="btn btn-sm btn-blue"
+                [disabled]="currentPage === 1"
+                (click)="goToPage(currentPage - 1)"
                 >
-                  Previous
-                </button>
-                <span>Page {{ currentPage }} of {{ lastPage }}</span>
-                <button
-                  class="btn btn-sm btn-blue"
-                  [disabled]="currentPage === lastPage"
-                  (click)="goToPage(currentPage + 1)"
-                >
-                  Next
-                </button>
-              </div>
-            </div>
+                Previous
+              </button>
+              <span>Page {{ currentPage }} of {{ lastPage }}</span>
+              <button
+              class="btn btn-sm btn-blue"
+              [disabled]="currentPage === lastPage"
+              (click)="goToPage(currentPage + 1)"
+              >
+              Next
+            </button>
           </div>
         </div>
       </div>
     </div>
   </div>
+</div>
+</div>
 </div>
