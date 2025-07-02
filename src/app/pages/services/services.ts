@@ -85,6 +85,39 @@ export class Services implements OnInit {
     });
   }
 
+  getShortDescription(htmlContent: string): string {
+
+    const plainText = htmlContent.replace(/<[^>]+>/g, '');
+
+
+    const words = plainText.split(/\s+/).slice(0, 8).join(' ');
+
+    return words + (plainText.split(/\s+/).length > 8 ? '...' : '');
+  }
+
+  toggleStatus(service: any) {
+  const token = localStorage.getItem('auth_token');
+  const headers = new HttpHeaders().set('Authorization', `Bearer ${token}`);
+
+  this.http.put<any>(`${environment.apiUrl}/services/${service.id}/toggle-status`, {}, { headers }).subscribe({
+    next: (res) => {
+      service.status = res.status; 
+      Swal.fire({
+        title: 'Updated!',
+        text: `Service is now ${res.status ? 'Active' : 'Inactive'}.`,
+        icon: 'success',
+        timer: 1200,
+        showConfirmButton: false
+      });
+    },
+    error: () => {
+      Swal.fire('Error!', 'Failed to update status.', 'error');
+    }
+  });
+}
+
+
+
 
   goToPage(page: number) {
     if (page >= 1 && page <= this.lastPage) {

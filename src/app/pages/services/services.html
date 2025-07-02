@@ -1,22 +1,22 @@
-    <div class="page-wrapper">
-        <div class="page-content">
-            <div class="container-xxl mt-3">
-                <div class="row justify-content-center">
-                    <div class="col-md-12 col-lg-12">
-                        <div class="card">
-                           <div class="card-header d-flex justify-content-between align-items-center">
-                              <h4 class="card-title mb-0">Our Services</h4>
-                              <a 
-                              class="btn btn-sm btn-blue" 
-                              [routerLink]="['/addservice']"
-                              >
-                              <i class="las la-plus"></i> Add Services
-                          </a>
-                      </div>
+<div class="page-wrapper">
+    <div class="page-content">
+        <div class="container-xxl mt-3">
+            <div class="row justify-content-center">
+                <div class="col-md-12 col-lg-12">
+                    <div class="card">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <h4 class="card-title mb-0">Our Services</h4>
+                            <a 
+                            class="btn btn-sm btn-blue" 
+                            [routerLink]="['/addservice']"
+                            >
+                            <i class="las la-plus"></i> Add Services
+                        </a>
+                    </div>
 
 
 
-                      <div class="card-body pt-0">
+                    <div class="card-body pt-0">
                         <div class="table-responsive">
 
 
@@ -30,6 +30,13 @@
                                     </tr>
                                 </thead>
                                 <tbody>
+
+                                    <tr *ngIf="services.length === 0 && !loading">
+                                        <td colspan="6" class="text-center text-muted py-4">
+                                            <i class="las la-tools fs-2"></i> No services  available.
+                                        </td>
+                                    </tr>
+
                                     <tr *ngFor="let service of services">
                                         <td>
                                             <img
@@ -40,54 +47,76 @@
                                             />
                                         </td>
                                         <td>{{ service.title }}</td>
-                                        <td [innerHTML]="service.content"></td>
+                                        <td>{{ getShortDescription(service.content) }}</td>
+
+
 
                                         <td class="text-end">
-                                            <a 
-                                            class="btn btn-sm btn-blue me-2"
-                                            [routerLink]="['/editservice', service.id]"
-                                            >
-                                            <i class="las la-pen"></i> Edit
-                                        </a>
-                                        <button 
-                                        class="btn btn-sm btn-danger"
-                                        (click)="deleteService(service.id)">
-                                        <i class="las la-trash-alt"></i> Delete
-                                    </button>
-
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
 
 
-                </div>
+                                          <button
+                                          class="btn btn-sm"
+                                          [ngClass]="service.status ? 'btn-success' : 'btn-secondary'"
+                                          (click)="toggleStatus(service)"
+                                          title="Toggle Status"
+                                          >
+                                          <i class="las" [ngClass]="service.status ? 'la-eye' : 'la-eye-slash'"></i>
+                                          {{ service.status ? 'Active' : 'Inactive' }}
+                                      </button>
 
-                <div *ngIf="loading" class="text-center my-3">
-                    <div class="spinner-border text-primary" role="status">
-                      <span class="visually-hidden">Loading...</span>
-                  </div>
-              </div>
+                                      
+                                      <a
+                                      class="btn btn-sm btn-blue ms-2"
+                                      [routerLink]="['/editservice', service.id]"
+                                      >
+                                      <i class="las la-pen"></i> Edit
+                                  </a>
+
+                                  
+                                  <button
+                                  class="btn btn-sm btn-danger ms-2"
+                                  (click)="deleteService(service.id)"
+                                  >
+                                  <i class="las la-trash-alt"></i> Delete
+                              </button>
+
+                          </td>
 
 
-              <!-- Pagination -->
-              <div class="d-flex justify-content-between align-items-center mt-3">
-                <button
-                class="btn btn-sm btn-blue"
-                [disabled]="currentPage === 1"
-                (click)="goToPage(currentPage - 1)"
-                >
-                Previous
-            </button>
-            <span>Page {{ currentPage }} of {{ lastPage }}</span>
-            <button
-            class="btn btn-sm btn-blue"
-            [disabled]="currentPage === lastPage"
-            (click)="goToPage(currentPage + 1)"
-            >
-            Next
-        </button>
-    </div>
+
+
+                      </tr>
+                  </tbody>
+              </table>
+
+
+          </div>
+
+          <div *ngIf="loading" class="text-center my-3">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+        </div>
+
+
+<!-- Pagination -->
+<div class="d-flex justify-content-between align-items-center mt-3">
+    <button
+    class="btn btn-sm btn-blue"
+    [disabled]="currentPage === 1"
+    (click)="goToPage(currentPage - 1)"
+    >
+    Previous
+</button>
+<span>Page {{ currentPage }} of {{ lastPage }}</span>
+<button
+class="btn btn-sm btn-blue"
+[disabled]="currentPage === lastPage"
+(click)="goToPage(currentPage + 1)"
+>
+Next
+</button>
+</div>
 
 </div> 
 </div> 
