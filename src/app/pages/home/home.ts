@@ -20,7 +20,9 @@ export class Home {
  dashboardStats = {
   total_services: 0,
   total_testimonials: 0,
-  total_contacts: 0
+  total_contacts: 0,
+  total_sliders: 0,
+  total_partners: 0,
 };
 
 ngOnInit() {

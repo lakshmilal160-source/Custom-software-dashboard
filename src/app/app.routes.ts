@@ -81,6 +81,47 @@ export const routes: Routes = [
     canActivate: [authGuard]
   },
 
+  {
+    path: 'slider',
+    loadComponent: () => import('./pages/slider/slider').then(m => m.Slider),
+    canActivate: [authGuard]
+  },
+
+
+
+  {
+    path: 'addslider',
+    loadComponent: () => import('./pages/addslider/addslider').then(m => m.Addslider),
+    canActivate: [authGuard]
+  },
+
+
+  {
+    path: 'editslider/:id',
+    loadComponent: () => import('./pages/editslider/editslider').then(m => m.Editslider),
+    canActivate: [authGuard] 
+  },
+
+
+  {
+    path: 'partners',
+    loadComponent: () => import('./pages/partners/partners').then(m => m.Partners),
+    canActivate: [authGuard]
+  },
+
+  {
+    path: 'addpartner',
+    loadComponent: () => import('./pages/addpartners/addpartners').then(m => m.Addpartners),
+    canActivate: [authGuard]
+  },
+
+  {
+    path: 'editpartner/:id',
+    loadComponent: () => import('./pages/editpartners/editpartners').then(m => m.Editpartners),
+    canActivate: [authGuard] 
+  },
+
+
 
   {
     path: '**',
