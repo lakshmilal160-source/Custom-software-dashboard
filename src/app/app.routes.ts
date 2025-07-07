@@ -121,6 +121,13 @@ export const routes: Routes = [
     canActivate: [authGuard] 
   },
 
+  
+  {
+    path: 'websitepieces',
+    loadComponent: () => import('./pages/websitepieces/websitepieces').then(m => m.Websitepieces),
+    canActivate: [authGuard]
+  },
+
 
 
   {
