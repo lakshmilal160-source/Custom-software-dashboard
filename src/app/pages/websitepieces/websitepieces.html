@@ -18,6 +18,7 @@
                   <option value="about">About</option>
                   <option value="mission">Mission</option>
                   <option value="vision">Vision</option>
+                  <option value="value">Value</option>
                 </select>
               </div>
 
@@ -64,7 +65,7 @@
 
 
         <div class="mb-3" *ngIf="formData.type === 'about'">
-          <label class="form-label text-white">Home Page Image</label>
+          <label class="form-label text-white"> About Image1 <span class="text-danger"> (1500X1564 px) </span></label>
           <input
           type="file"
           class="form-control"
@@ -93,7 +94,7 @@
 
 
       <div class="mb-3" *ngIf="formData.type === 'about'">
-        <label class="form-label text-white">About Page Image</label>
+        <label class="form-label text-white">About Image2 <span class="text-danger"> (1358X2413px) </span> </label>
         <input
         type="file"
         class="form-control"

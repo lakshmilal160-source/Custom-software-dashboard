@@ -128,6 +128,12 @@ export const routes: Routes = [
     canActivate: [authGuard]
   },
 
+  {
+    path: 'sitedetails',
+    loadComponent: () => import('./pages/sitedetails/sitedetails').then(m => m.Sitedetails),
+    canActivate: [authGuard]
+  },
+
 
 
   {

@@ -13,13 +13,19 @@ import { environment } from '../../environments/environment';
   templateUrl: './login.html',
   styleUrls: ['./login.css']
 })
+
+
 export class Login {
   email = '';
   password = '';
   showPassword = false;
+  isLoading = false; 
+
   constructor(private http: HttpClient, private router: Router) {}
-  
+
   login() {
+    this.isLoading = true; // start loader
+
     const payload = {
       email: this.email,
       password: this.password
@@ -30,15 +36,16 @@ export class Login {
         localStorage.setItem('auth_token', res.token);
         localStorage.setItem('auth_user', JSON.stringify(res.user));
         setTimeout(() => {
-          window.location.href = `${environment.frontendUrl}/home`;
+          this.isLoading = false; 
+          this.router.navigate(['/home']);
         }, 500);
       },
       error: (err) => {
+        this.isLoading = false; 
         console.error('Login failed:', err);
         alert('Invalid credentials or server error.');
       }
     });
-
   }
 
   togglePasswordVisibility() {

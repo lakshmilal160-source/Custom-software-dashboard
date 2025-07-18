@@ -53,9 +53,11 @@
             <button 
             type="submit" 
             class="btn btn-login"
-            [disabled]="!loginForm.form.valid">
-            <i class="fas fa-ship me-2"></i>Login to Dashboard
+            [disabled]="!loginForm.form.valid || isLoading">
+            <i class="fas me-2" [ngClass]="isLoading ? 'fa-spinner fa-spin' : 'fa-ship'"></i>
+            {{ isLoading ? 'Logging in...' : 'Login to Dashboard' }}
           </button>
+
         </form>
       </div>
     </div>

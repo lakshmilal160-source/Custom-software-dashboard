@@ -73,6 +73,7 @@ export class Addservice implements OnInit, OnDestroy {
   }
 
 submitService(): void {
+
   if (!this.heading.trim() || !this.htmlContent.trim() || !this.selectedFile) {
     let missingFields = [];
 
@@ -129,6 +130,8 @@ submitService(): void {
         console.error('Error submitting service:', err);
       }
     });
+
+    
 }
 
 

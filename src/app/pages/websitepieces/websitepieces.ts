@@ -59,8 +59,10 @@ export class Websitepieces implements OnInit, OnDestroy {
   }
 
   isMissionVision(): boolean {
-    return this.formData.type === 'mission' || this.formData.type === 'vision';
+    return ['mission', 'vision', 'value'].includes(this.formData.type);
   }
+
+
 
   onTypeChange(): void {
     this.homeImageFile = null;
@@ -195,4 +197,6 @@ export class Websitepieces implements OnInit, OnDestroy {
       }
     });
   }
+
+  
 }
