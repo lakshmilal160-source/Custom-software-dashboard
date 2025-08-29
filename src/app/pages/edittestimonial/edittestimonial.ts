@@ -22,6 +22,7 @@ export class Edittestimonial implements OnInit {
     name: '',
     designation: '',
     message: '',
+    stars: '',
     image_url: ''
   };
 
@@ -51,6 +52,7 @@ export class Edittestimonial implements OnInit {
         this.formData.name = res.name;
         this.formData.designation = res.designation;
         this.formData.message = res.message;
+        this.formData.stars = res.stars;
         this.formData.image_url = res.image_url;
         this.imagePreview = this.environment.assetsUrl + res.image_url;
       },
@@ -92,6 +94,7 @@ export class Edittestimonial implements OnInit {
     data.append('name', this.formData.name);
     data.append('designation', this.formData.designation);
     data.append('message', this.formData.message);
+    data.append('stars', this.formData.stars);
     if (this.selectedImage) {
       data.append('image', this.selectedImage);
     }

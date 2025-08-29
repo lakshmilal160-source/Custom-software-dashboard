@@ -20,6 +20,7 @@
                       <th>Name</th>
                       <th>Designation</th>
                       <th>Message</th>
+                      <th>Stars</th>
                       <th class="text-end">Actions</th>
                     </tr>
                   </thead>
@@ -43,6 +44,7 @@
                       <td>{{ t.name }}</td>
                       <td>{{ t.designation }}</td>
                       <td>{{ t.message }}</td>
+                      <td>{{ t.stars }}</td>
                       <td class="text-end">
                         <a class="btn btn-sm btn-blue me-2" [routerLink]="['/edittestimonial', t.id]">
                           <i class="las la-pen"></i> Edit

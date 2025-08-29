@@ -23,6 +23,7 @@ export class Addtestimonial {
   formData = {
     name: '',
     designation: '',
+    stars: '',
     message: ''
   };
 
@@ -57,8 +58,8 @@ export class Addtestimonial {
 
 
   submitTestimonial() {
-    if (!this.formData.name.trim() || !this.formData.message.trim() || !this.selectedImage) {
-      Swal.fire('Validation Error', 'Name, Message, and Image are required.', 'warning');
+    if (!this.formData.name.trim() || !this.formData.message.trim() || !this.formData.stars.trim() || !this.selectedImage) {
+      Swal.fire('Validation Error', 'Name, Message, Stars and Image are required.', 'warning');
       return;
     }
 
@@ -70,13 +71,14 @@ export class Addtestimonial {
     data.append('name', this.formData.name);
     data.append('designation', this.formData.designation);
     data.append('message', this.formData.message);
+    data.append('stars', this.formData.stars);
     data.append('image', this.selectedImage);
 
     this.http.post(`${environment.apiUrl}/testimonials`, data, { headers }).subscribe({
       next: (res) => {
         this.loading = false;
         this.showSuccess = true;
-        this.formData = { name: '', designation: '', message: '' };
+        this.formData = { name: '', designation: '', message: '',  stars: '' };
         this.selectedImage = null;
         this.imagePreview = null;
         this.resetFileInput();
