@@ -1686,9 +1686,9 @@ html[data-startbar="dark"] .logo-dark {
   body[data-sidebar-size="collapsed"] .startbar {
     margin-left: calc(var(--bs-startbar-width) * -1);
   }
-  .page-wrapper .page-content {
+  /* .page-wrapper .page-content {
     margin-left: 0;
-  }
+  } */
   body[data-sidebar-size="default"] .brand {
     width: var(--bs-startbar-width);
   }

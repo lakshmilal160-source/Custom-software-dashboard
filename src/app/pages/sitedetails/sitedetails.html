@@ -8,96 +8,187 @@
 						<div class="card-header">
 							<h5>Site Details</h5>
 						</div>
+
 						<div class="card-body">
 
 							<!-- Instagram -->
 							<div class="mb-3">
 								<label class="form-label text-white">Instagram</label>
-								<input type="text" [(ngModel)]="formData.instagram" class="form-control bg-white text-black" placeholder="Instagram link">
+								<input type="text" [(ngModel)]="formData.instagram"
+									class="form-control bg-white text-black" placeholder="Instagram link">
 							</div>
 
 							<!-- Facebook -->
 							<div class="mb-3">
 								<label class="form-label text-white">Facebook</label>
-								<input type="text" [(ngModel)]="formData.facebook" class="form-control bg-white text-black" placeholder="Facebook link">
+								<input type="text" [(ngModel)]="formData.facebook"
+									class="form-control bg-white text-black" placeholder="Facebook link">
+							</div>
+
+							<!-- Twitter -->
+							<div class="mb-3">
+								<label class="form-label text-white">Twitter</label>
+								<input type="text" [(ngModel)]="formData.twitter"
+									class="form-control bg-white text-black" placeholder="Twitter link">
+							</div>
+
+							<!-- YouTube -->
+							<div class="mb-3">
+								<label class="form-label text-white">YouTube</label>
+								<input type="text" [(ngModel)]="formData.youtube"
+									class="form-control bg-white text-black" placeholder="YouTube link">
+							</div>
+
+							<!-- LinkedIn -->
+							<div class="mb-3">
+								<label class="form-label text-white">LinkedIn</label>
+								<input type="text" [(ngModel)]="formData.linkedin"
+									class="form-control bg-white text-black" placeholder="LinkedIn link">
 							</div>
 
 							<!-- Phone 1 -->
 							<div class="mb-3">
-								<label class="form-label text-white">Phone 1</label>
-								<input type="text" [(ngModel)]="formData.phone1" class="form-control bg-white text-black" placeholder="Primary phone number">
+								<label class="form-label text-white">
+									Phone Number *
+									<span class="text-muted">
+										(Enter digits only, No spaces, special characters e.g., 998754346)
+									</span>
+								</label>
+
+								<div class="d-flex gap-2">
+									<!-- Country Code Dropdown -->
+									<select [(ngModel)]="formData.country_code_phone_1"
+										class="form-control bg-white text-black" style="max-width: 140px;">
+
+										<option *ngFor="let c of countryCodes" [value]="c.code">
+											{{ c.code }} - {{ c.iso }}
+										</option>
+
+									</select>
+
+									<!-- Phone Input -->
+									<input type="text" [(ngModel)]="formData.phone1"
+										class="form-control bg-white text-black" placeholder="Primary phone number">
+								</div>
 							</div>
 
 							<!-- Phone 2 -->
 							<div class="mb-3">
 								<label class="form-label text-white">Phone 2</label>
-								<input type="text" [(ngModel)]="formData.phone2" class="form-control bg-white text-black" placeholder="Alternate phone number">
+
+								<div class="d-flex gap-2">
+									<!-- Country Code Dropdown -->
+									<select [(ngModel)]="formData.country_code_phone_2"
+										class="form-control bg-white text-black" style="max-width: 140px;">
+
+										<option *ngFor="let c of countryCodes" [value]=" c.phonecode">
+											{{ c.code }} - {{ c.iso }}
+										</option>
+
+									</select>
+
+									<!-- Phone Input -->
+									<input type="text" [(ngModel)]="formData.phone2"
+										class="form-control bg-white text-black" placeholder="Alternate phone number">
+								</div>
 							</div>
 
 							<!-- Email -->
 							<div class="mb-3">
 								<label class="form-label text-white">Email</label>
-								<input type="email" [(ngModel)]="formData.email" class="form-control bg-white text-black" placeholder="Email address">
+								<input type="email" [(ngModel)]="formData.email"
+									class="form-control bg-white text-black" placeholder="Email address">
 							</div>
 
+							<!-- Address (optional full) -->
 							<div class="mb-3">
 								<label class="form-label text-white">Address</label>
-								<input type="text" [(ngModel)]="formData.address" class="form-control bg-white text-black" placeholder="Address">
+								<input type="text" [(ngModel)]="formData.address"
+									class="form-control bg-white text-black" placeholder="Full address">
 							</div>
 
-
-						<!-- 	<div class="mb-3">
-								<label class="form-label text-white">Address</label>
-								<ngx-editor-menu [editor]="editor" [toolbar]="toolbar"></ngx-editor-menu>
-								<ngx-editor
-								[editor]="editor"
-								[(ngModel)]="formData.address"
-								[placeholder]="'Enter address here...'">
-							</ngx-editor>
-						</div> -->
-
-						<!-- Logo Upload -->
-						<div class="mb-4">
-							<label class="form-label text-white">Logo</label>
-							<input type="file" class="form-control" id="file-logo" (change)="onImageSelected($event, 'logo')" accept="image/*" />
-							<div *ngIf="logoPreview" class="mt-2 position-relative d-inline-block">
-								<img [src]="logoPreview" alt="Logo" class="img-thumbnail" style="max-width: 200px;">
-								<button type="button" class="btn btn-danger btn-sm position-absolute top-0 end-0" style="transform: translate(50%, -50%)" (click)="removeImage('logo')">&times;</button>
+							<!-- Street -->
+							<div class="mb-3">
+								<label class="form-label text-white">Street</label>
+								<input type="text" [(ngModel)]="formData.street"
+									class="form-control bg-white text-black" placeholder="Street">
 							</div>
-						</div>
 
-						<!-- Favicon Upload -->
-						<div class="mb-4">
-							<label class="form-label text-white">Favicon</label>
-							<input type="file" class="form-control" id="file-favicon" (change)="onImageSelected($event, 'favicon')" accept="image/*" />
-							<div *ngIf="faviconPreview" class="mt-2 position-relative d-inline-block">
-								<img [src]="faviconPreview" alt="Favicon" class="img-thumbnail" style="max-width: 200px;">
-								<button type="button" class="btn btn-danger btn-sm position-absolute top-0 end-0" style="transform: translate(50%, -50%)" (click)="removeImage('favicon')">&times;</button>
+							<!-- State -->
+							<div class="mb-3">
+								<label class="form-label text-white">State</label>
+								<input type="text" [(ngModel)]="formData.state" class="form-control bg-white text-black"
+									placeholder="State">
 							</div>
-						</div>
 
-						<!-- Submit -->
-						<div class="text-end">
-							<button class="btn btn-blue" (click)="submitSiteDetails()">Save Site Details</button>
-						</div>
+							<!-- Country -->
+							<div class="mb-3">
+								<label class="form-label text-white">Country</label>
+								<input type="text" [(ngModel)]="formData.country"
+									class="form-control bg-white text-black" placeholder="Country">
+							</div>
 
+							<!-- Pin Code -->
+							<div class="mb-3">
+								<label class="form-label text-white">Pin Code</label>
+								<input type="text" [(ngModel)]="formData.pin_code"
+									class="form-control bg-white text-black" placeholder="Pin Code">
+							</div>
+
+							<!-- Logo Upload -->
+							<div class="mb-4">
+								<label class="form-label text-white">Logo</label>
+								<input type="file" class="form-control" (change)="onImageSelected($event, 'logo')"
+									accept="image/*" />
+
+								<div *ngIf="logoPreview" class="mt-2 position-relative d-inline-block">
+									<img [src]="logoPreview" class="img-thumbnail" style="max-width: 200px;">
+									<button type="button" class="btn btn-danger btn-sm position-absolute top-0 end-0"
+										style="transform: translate(50%, -50%)" (click)="removeImage('logo')">
+										&times;
+									</button>
+								</div>
+							</div>
+
+							<!-- Favicon Upload -->
+							<div class="mb-4">
+								<label class="form-label text-white">Favicon</label>
+								<input type="file" class="form-control" (change)="onImageSelected($event, 'favicon')"
+									accept="image/*" />
+
+								<div *ngIf="faviconPreview" class="mt-2 position-relative d-inline-block">
+									<img [src]="faviconPreview" class="img-thumbnail" style="max-width: 200px;">
+									<button type="button" class="btn btn-danger btn-sm position-absolute top-0 end-0"
+										style="transform: translate(50%, -50%)" (click)="removeImage('favicon')">
+										&times;
+									</button>
+								</div>
+							</div>
+
+							<!-- Submit -->
+							<div class="text-end">
+								<button class="btn btn-blue" (click)="submitSiteDetails()">
+									Save Site Details
+								</button>
+							</div>
+
+						</div>
 					</div>
+
 				</div>
 			</div>
-
 		</div>
 	</div>
 </div>
-</div>
-
 
 <!-- Loader -->
 <div *ngIf="loading" class="text-center my-3">
-	<div class="spinner-border text-primary" role="status"></div>
+	<div class="spinner-border text-primary"></div>
 </div>
 
 <!-- Success Toast -->
-<div *ngIf="showSuccess" class="toast align-items-center text-white bg-success border-0 show position-fixed bottom-0 end-0 m-3" role="alert">
+<div *ngIf="showSuccess"
+	class="toast align-items-center text-white bg-success border-0 show position-fixed bottom-0 end-0 m-3">
 	<div class="d-flex">
 		<div class="toast-body">✅ Site details saved!</div>
 		<button type="button" class="btn-close btn-close-white me-2 m-auto" (click)="showSuccess = false"></button>

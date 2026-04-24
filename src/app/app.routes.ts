@@ -1,6 +1,6 @@
 import { Routes } from '@angular/router';
 import { authGuard } from './guards/auth-guard';
-import { Login } from './pages/login/login'; 
+import { Login } from './pages/login/login';
 
 export const routes: Routes = [
   {
@@ -99,7 +99,7 @@ export const routes: Routes = [
   {
     path: 'editslider/:id',
     loadComponent: () => import('./pages/editslider/editslider').then(m => m.Editslider),
-    canActivate: [authGuard] 
+    canActivate: [authGuard]
   },
 
 
@@ -118,10 +118,10 @@ export const routes: Routes = [
   {
     path: 'editpartner/:id',
     loadComponent: () => import('./pages/editpartners/editpartners').then(m => m.Editpartners),
-    canActivate: [authGuard] 
+    canActivate: [authGuard]
   },
 
-  
+
   {
     path: 'websitepieces',
     loadComponent: () => import('./pages/websitepieces/websitepieces').then(m => m.Websitepieces),
@@ -133,9 +133,21 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/sitedetails/sitedetails').then(m => m.Sitedetails),
     canActivate: [authGuard]
   },
-
-
-
+  {
+    path: 'clients',
+    loadComponent: () => import('./pages/clients/clients').then(m => m.Clients),
+    canActivate: [authGuard]
+  },
+  {
+    path: 'addclient',
+    loadComponent: () => import('./pages/addClient/addclient').then(m => m.AddClient),
+    canActivate: [authGuard]
+  },
+  {
+    path: 'editclient/:id',
+    loadComponent: () => import('./pages/editclient/editclient').then(m => m.Editclient),
+    canActivate: [authGuard]
+  },
   {
     path: '**',
     redirectTo: 'login'

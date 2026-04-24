@@ -1,0 +1,125 @@
+<div class="page-wrapper">
+    <div class="page-content">
+        <div class="container-xxl mt-3">
+            <div class="row justify-content-center">
+                <div class="col-md-12 col-lg-12">
+                    <div class="card">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <h4 class="card-title mb-0">Our Clients</h4>
+                            <a 
+                            class="btn btn-sm btn-blue" 
+                            [routerLink]="['/addclient']"
+                            >
+                            <i class="las la-plus"></i> Add Client
+                        </a>
+                    </div>
+
+
+
+                    <div class="card-body pt-0">
+                        <div class="table-responsive">
+
+
+                            <table class="table table-striped mb-0">
+                                <thead class="bg-black">
+                                    <tr>
+                                        <th>Image</th>
+                                        <th>Name</th>
+                                        <th class="text-end">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+
+                                    <tr *ngIf="clients.length === 0 && !loading">
+                                        <td colspan="6" class="text-center text-muted py-4">
+                                            <i class="las la-tools fs-2"></i> No Clients  available.
+                                        </td>
+                                    </tr>
+
+                                    <tr *ngFor="let client of clients">
+                                        <td>
+                                            <img
+                                            [src]="environment.assetsUrl + client.logo"
+                                            alt="client image"
+                                            class="rounded-circle thumb-md me-1 d-inline"
+                                            style="width: 60px; height: 60px; object-fit: cover"
+                                            />
+                                        </td>
+                                        <td>{{ client.name }}</td>
+
+
+
+                                        <td class="text-end">
+
+
+                                          <button
+                                          class="btn btn-sm"
+                                          [ngClass]="client.status ? 'btn-success' : 'btn-secondary'"
+                                          (click)="toggleStatus(client)"
+                                          title="Toggle Status"
+                                          >
+                                          <i class="las" [ngClass]="client.status ? 'la-eye' : 'la-eye-slash'"></i>
+                                          {{ client.status ? 'Active' : 'Inactive' }}
+                                      </button>
+
+                                      
+                                      <a
+                                      class="btn btn-sm btn-blue ms-2"
+                                      [routerLink]="['/editclient', client.id]"
+                                      >
+                                      <i class="las la-pen"></i> Edit
+                                  </a>
+
+                                  
+                                  <button
+                                  class="btn btn-sm btn-danger ms-2"
+                                  (click)="deleteClients(client.id)"
+                                  >
+                                  <i class="las la-trash-alt"></i> Delete
+                              </button>
+
+                          </td>
+
+
+
+
+                      </tr>
+                  </tbody>
+              </table>
+
+
+          </div>
+
+          <div *ngIf="loading" class="text-center my-3">
+            <div class="spinner-border text-primary" role="status">
+                <span class="visually-hidden">Loading...</span>
+            </div>
+        </div>
+
+
+<!-- Pagination -->
+<div class="d-flex justify-content-between align-items-center mt-3">
+    <button
+    class="btn btn-sm btn-blue"
+    [disabled]="currentPage === 1"
+    (click)="goToPage(currentPage - 1)"
+    >
+    Previous
+</button>
+<span>Page {{ currentPage }} of {{ lastPage }}</span>
+<button
+class="btn btn-sm btn-blue"
+[disabled]="currentPage === lastPage"
+(click)="goToPage(currentPage + 1)"
+>
+Next
+</button>
+</div>
+
+</div> 
+</div> 
+</div> 
+</div> 
+</div> 
+</div> 
+</div> 

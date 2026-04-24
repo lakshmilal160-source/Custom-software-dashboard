@@ -18,6 +18,6 @@ describe('App', () => {
     const fixture = TestBed.createComponent(App);
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, inc2_dashboard');
+    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, dynamic_dashboard');
   });
 });
