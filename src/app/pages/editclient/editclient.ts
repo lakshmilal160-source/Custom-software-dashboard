@@ -2,7 +2,7 @@ import { Component, OnInit, OnDestroy } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { environment } from '../../environments/environment';
-import { CommonModule } from '@angular/common';
+
 import { FormsModule } from '@angular/forms';
 import { Editor, Toolbar, NgxEditorModule } from 'ngx-editor';
 import { Router } from '@angular/router'; 
@@ -10,7 +10,7 @@ import { Router } from '@angular/router';
 @Component({
   selector: 'app-editclient',
   standalone: true,
-  imports: [CommonModule, FormsModule, NgxEditorModule],
+  imports: [FormsModule, NgxEditorModule],
   templateUrl: './editclient.html',
   styleUrls: ['./editclient.css']
 })

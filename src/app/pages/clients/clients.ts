@@ -10,7 +10,7 @@ import Swal from 'sweetalert2';
 @Component({
   selector: 'app-clients',
   standalone: true,
-  imports: [CommonModule,RouterLink],
+  imports: [CommonModule, RouterLink],
   templateUrl: './clients.html',
   styleUrls: ['./clients.css']
 })
@@ -21,8 +21,12 @@ export class Clients implements OnInit {
   currentPage = 1;
   lastPage = 1;
   loading = false;
+  from = 0;
+  to = 0;
+  totalItems = 0;
+  perPage =0;
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient) { }
 
   ngOnInit(): void {
     this.fetchClients();
@@ -38,11 +42,15 @@ export class Clients implements OnInit {
       next: (res) => {
         this.clients = res.data;
 
-        console.log(this.clients); 
+        console.log(this.clients);
 
         this.currentPage = res.current_page;
         this.lastPage = res.last_page;
         this.loading = false;
+        this.from = res.from;
+        this.to = res.to;
+        this.totalItems = res.total;
+        this.perPage = res.per_page;
       },
       error: (err) => {
         console.error('Failed to load clients:', err);
@@ -87,25 +95,25 @@ export class Clients implements OnInit {
 
 
   toggleStatus(clients: any) {
-  const token = localStorage.getItem('auth_token');
-  const headers = new HttpHeaders().set('Authorization', `Bearer ${token}`);
+    const token = localStorage.getItem('auth_token');
+    const headers = new HttpHeaders().set('Authorization', `Bearer ${token}`);
 
-  this.http.put<any>(`${environment.apiUrl}/clients/${clients.id}/toggle-status`, {}, { headers }).subscribe({
-    next: (res) => {
-      clients.status = res.status; 
-      Swal.fire({
-        title: 'Updated!',
-        text: `client is now ${res.status ? 'Active' : 'Inactive'}.`,
-        icon: 'success',
-        timer: 1200,
-        showConfirmButton: false
-      });
-    },
-    error: () => {
-      Swal.fire('Error!', 'Failed to update status.', 'error');
-    }
-  });
-}
+    this.http.put<any>(`${environment.apiUrl}/clients/${clients.id}/toggle-status`, {}, { headers }).subscribe({
+      next: (res) => {
+        clients.status = res.status;
+        Swal.fire({
+          title: 'Updated!',
+          text: `client is now ${res.status ? 'Active' : 'Inactive'}.`,
+          icon: 'success',
+          timer: 1200,
+          showConfirmButton: false
+        });
+      },
+      error: () => {
+        Swal.fire('Error!', 'Failed to update status.', 'error');
+      }
+    });
+  }
 
 
 

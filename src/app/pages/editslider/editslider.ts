@@ -2,7 +2,7 @@ import { Component, OnInit, OnDestroy } from '@angular/core';
 import { Editor, Toolbar } from 'ngx-editor';
 import { NgxEditorModule } from 'ngx-editor';
 import { FormsModule } from '@angular/forms';
-import { CommonModule } from '@angular/common';
+
 import { ActivatedRoute, Router } from '@angular/router';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import Swal from 'sweetalert2';
@@ -11,7 +11,7 @@ import { environment } from '../../environments/environment';
 @Component({
   selector: 'app-editslider',
   standalone: true,
-  imports: [CommonModule, FormsModule, NgxEditorModule],
+  imports: [FormsModule, NgxEditorModule],
   templateUrl: './editslider.html',
   styleUrls: ['./editslider.css']
 })

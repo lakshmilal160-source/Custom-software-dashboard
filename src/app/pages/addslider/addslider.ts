@@ -1,7 +1,7 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { NgxEditorModule } from 'ngx-editor';
 import { FormsModule } from '@angular/forms';
-import { CommonModule } from '@angular/common';
+
 import { Editor, Toolbar } from 'ngx-editor';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { environment } from '../../environments/environment';
@@ -11,7 +11,7 @@ import Swal from 'sweetalert2';
 @Component({
   selector: 'app-addslider',
   standalone: true,
-  imports: [CommonModule, NgxEditorModule, FormsModule],
+  imports: [NgxEditorModule, FormsModule],
   templateUrl: './addslider.html',
   styleUrl: './addslider.css'
 })

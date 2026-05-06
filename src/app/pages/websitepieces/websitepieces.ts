@@ -2,7 +2,8 @@ import { Component, OnInit, OnDestroy } from '@angular/core';
 import { NgxEditorModule } from 'ngx-editor';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
-import { Editor, Toolbar } from 'ngx-editor';
+
+import { Editor, Toolbar } from 'ngx-editor'; 
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { environment } from '../../environments/environment';
 import Swal from 'sweetalert2';
@@ -10,7 +11,7 @@ import Swal from 'sweetalert2';
 @Component({
   selector: 'app-websitepieces',
   standalone: true,
-  imports: [CommonModule, NgxEditorModule, FormsModule],
+  imports: [CommonModule,NgxEditorModule, FormsModule],
   templateUrl: './websitepieces.html',
   styleUrl: './websitepieces.css'
 })
@@ -19,6 +20,7 @@ export class Websitepieces implements OnInit, OnDestroy {
   headingEditor!: Editor;
   titleEditor!: Editor;
   descriptionEditor!: Editor;
+
 
   toolbar: Toolbar = [
     ['bold', 'italic', 'underline'],
@@ -31,6 +33,7 @@ export class Websitepieces implements OnInit, OnDestroy {
     type: 'welcome_note',
     heading: '',
     title: '',
+    page_id: '',
     description: ''
   };
 
@@ -42,14 +45,17 @@ export class Websitepieces implements OnInit, OnDestroy {
   loading = false;
   showSuccess = false;
   existingPiece: any = null;
+  pages: any[] = [];
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient) { }
 
   ngOnInit(): void {
     this.headingEditor = new Editor();
     this.titleEditor = new Editor();
     this.descriptionEditor = new Editor();
+    this.listPages();
     this.loadExistingPiece();
+
   }
 
   ngOnDestroy(): void {
@@ -79,13 +85,13 @@ export class Websitepieces implements OnInit, OnDestroy {
     const headers = new HttpHeaders().set('Authorization', `Bearer ${token}`);
     this.loading = true;
 
-    this.http.get(`${environment.apiUrl}/website-piece/${this.formData.type}`, { headers }).subscribe({
+    this.http.get(`${environment.apiUrl}/website-piece/${this.formData.type}?page_id=${this.formData.page_id}`, { headers }).subscribe({
       next: (res: any) => {
         this.existingPiece = res;
         this.formData.heading = res.heading || '';
         this.formData.title = res.title || '';
         this.formData.description = res.description || '';
-
+        this.formData.page_id = res.page_id || '';
 
         this.homeImagePreview = res.home_image ? environment.assetsUrl + res.home_image : null;
         this.aboutImagePreview = res.about_image ? environment.assetsUrl + res.about_image : null;
@@ -99,6 +105,19 @@ export class Websitepieces implements OnInit, OnDestroy {
         this.formData.title = '';
         this.formData.description = '';
         this.loading = false;
+      }
+    });
+  }
+  listPages(): void {
+    const token = localStorage.getItem('auth_token');
+    const headers = new HttpHeaders().set('Authorization', `Bearer ${token}`);
+
+    this.http.get(`${environment.apiUrl}/list-pages`, { headers }).subscribe({
+      next: (res: any) => {
+        this.pages = res;
+      },
+      error: (err) => {
+        console.error('Failed to load pages', err);
       }
     });
   }
@@ -143,9 +162,10 @@ export class Websitepieces implements OnInit, OnDestroy {
     const requiredFields = [];
 
     if (!this.formData.type) requiredFields.push('Type');
-    if (!this.isMissionVision() && !this.formData.heading.trim()) requiredFields.push('Heading');
+    // if (!this.isMissionVision() && !this.formData.heading.trim()) requiredFields.push('Heading');
     if (!this.formData.title.trim()) requiredFields.push('Title');
     if (!this.formData.description.trim()) requiredFields.push('Description');
+
 
     if (requiredFields.length > 0) {
       Swal.fire({
@@ -166,6 +186,7 @@ export class Websitepieces implements OnInit, OnDestroy {
     formDataToSend.append('heading', this.formData.heading || '');
     formDataToSend.append('title', this.formData.title || '');
     formDataToSend.append('description', this.formData.description || '');
+    formDataToSend.append('page_id', this.formData.page_id || '');
 
     if (this.formData.type === 'about') {
       if (this.homeImageFile) {
@@ -177,8 +198,8 @@ export class Websitepieces implements OnInit, OnDestroy {
     }
 
     const url = this.existingPiece
-    ? `${environment.apiUrl}/websitepieces/${this.existingPiece.id}`
-    : `${environment.apiUrl}/websitepieces`;
+      ? `${environment.apiUrl}/websitepieces/${this.existingPiece.id}`
+      : `${environment.apiUrl}/websitepieces`;
 
     if (this.existingPiece) {
       formDataToSend.append('_method', 'PUT');
@@ -197,6 +218,8 @@ export class Websitepieces implements OnInit, OnDestroy {
       }
     });
   }
+onPageChange(): void {
+  this.loadExistingPiece();
+}
 
-  
 }

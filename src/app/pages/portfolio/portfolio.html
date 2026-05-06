@@ -8,7 +8,7 @@
               <h4 class="card-title mb-0">Portfolio</h4>
               <a class="btn btn-sm btn-blue" [routerLink]="['/addportfolio']">
                 <i class="las la-plus"></i> Add Portfolio
-              </a> 
+              </a>
             </div>
 
             <div class="card-body pt-0">
@@ -16,6 +16,7 @@
                 <table class="table table-striped mb-0">
                   <thead class="bg-black">
                     <tr>
+                      <th>#</th>
                       <th>Image</th>
                       <th>Title</th>
                       <th>Description</th>
@@ -26,70 +27,71 @@
                   <tbody>
 
 
-                    <tr *ngIf="portfolios.length === 0 && !loading">
+                    @if (portfolios.length === 0 && !loading) {
+                    <tr>
                       <td colspan="6" class="text-center text-muted py-4">
-                        <i class="las la-tools fs-2"></i> No portfolios  available.
+                        <i class="las la-tools fs-2"></i> No portfolios available.
                       </td>
                     </tr>
+                    }
 
 
-                    <tr *ngFor="let p of portfolios">
+                    @for (p of portfolios; track p; let i=$index) {
+                    <tr>
+                      <td> {{ (currentPage - 1) * perPage + i + 1 }}</td>
+
                       <td>
-                        <img
-                        *ngIf="p.image"
-                        [src]="environment.assetsUrl + p.image"
-                        alt="portfolio"
-                        class="rounded thumb-md"
-                        style="width: 100px; height: 80px; object-fit: cover"
-                        />
+                        @if (p.image) {
+                        <img [src]="environment.assetsUrl + p.image" alt="portfolio" class="rounded thumb-md"
+                          style="width: 100px; height: 80px; object-fit: cover" />
+                        }
                       </td>
                       <td>{{ p.title }}</td>
                       <td>{{ p.description }}</td>
                       <td>
-                        <a *ngIf="p.project_link" [href]="p.project_link" target="_blank">Visit link here</a>
+                        @if (p.project_link) {
+                        <a [href]="p.project_link" target="_blank">Visit link here</a>
+                        }
                       </td>
                       <td class="text-end">
                         <a class="btn btn-sm btn-blue me-2" [routerLink]="['/editportfolio', p.id]">
                           <i class="las la-pen"></i> Edit
-                        </a> 
+                        </a>
                         <button class="btn btn-sm btn-danger" (click)="deletePortfolio(p.id)">
                           <i class="las la-trash-alt"></i> Delete
-                        </button> 
+                        </button>
                       </td>
                     </tr>
+                    }
                   </tbody>
                 </table>
               </div>
 
-              <div *ngIf="loading" class="text-center my-3">
+              @if (loading) {
+              <div class="text-center my-3">
                 <div class="spinner-border text-primary" role="status">
                   <span class="visually-hidden">Loading...</span>
                 </div>
               </div>
+              }
 
 
               <!-- Pagination -->
               <div class="d-flex justify-content-between align-items-center mt-3">
-                <button
-                class="btn btn-sm btn-blue"
-                [disabled]="currentPage === 1"
-                (click)="goToPage(currentPage - 1)"
-                >
-                Previous
-              </button>
-              <span>Page {{ currentPage }} of {{ lastPage }}</span>
-              <button
-              class="btn btn-sm btn-blue"
-              [disabled]="currentPage === lastPage"
-              (click)="goToPage(currentPage + 1)"
-              >
-              Next
-            </button>
+                <button class="btn btn-sm btn-blue" [disabled]="currentPage === 1" (click)="goToPage(currentPage - 1)">
+                  Previous
+                </button>
+                <span>
+                  Page {{ currentPage }} of {{ lastPage }} • {{ totalItems }} total items
+                </span> <button class="btn btn-sm btn-blue" [disabled]="currentPage === lastPage"
+                  (click)="goToPage(currentPage + 1)">
+                  Next
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </div>
-</div>
-</div>
 </div>

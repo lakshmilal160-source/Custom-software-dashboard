@@ -5,12 +5,12 @@ import { RouterOutlet } from '@angular/router';
 import { Header } from './components/header/header';
 import { Footer } from './components/footer/footer';
 import { Sidebar } from './components/sidebar/sidebar';
-import { NgIf } from '@angular/common';
+
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [Header, Footer, RouterOutlet, Sidebar, NgIf],
+  imports: [Header, Footer, RouterOutlet, Sidebar],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })

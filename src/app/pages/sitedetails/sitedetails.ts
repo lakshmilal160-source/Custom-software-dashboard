@@ -1,7 +1,7 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
-import { CommonModule } from '@angular/common';
+
 import { environment } from '../../environments/environment';
 import Swal from 'sweetalert2';
 import { Router } from '@angular/router';
@@ -10,7 +10,7 @@ import { Editor, Toolbar, NgxEditorModule } from 'ngx-editor';
 @Component({
   selector: 'app-sitedetails',
   standalone: true,
-  imports: [CommonModule, FormsModule, NgxEditorModule],
+  imports: [FormsModule, NgxEditorModule],
   templateUrl: './sitedetails.html',
   styleUrls: ['./sitedetails.css'],
 })

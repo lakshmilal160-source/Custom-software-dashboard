@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { environment } from '../../environments/environment';
-import { CommonModule } from '@angular/common';
+
 import { RouterLink } from '@angular/router';
 import Swal from 'sweetalert2';
 
@@ -9,7 +9,7 @@ import Swal from 'sweetalert2';
 @Component({
   selector: 'app-portfolio',
   standalone: true,
-  imports: [CommonModule, RouterLink],
+  imports: [RouterLink],
   templateUrl: './portfolio.html',
   styleUrl: './portfolio.css'
 })
@@ -22,6 +22,10 @@ export class Portfolio implements OnInit {
   currentPage = 1;
   lastPage = 1;
   loading = false;
+  from = 0;
+  to = 0;
+  totalItems = 0;
+  perPage = 0; 
 
   constructor(private http: HttpClient) {}
 
@@ -45,6 +49,11 @@ export class Portfolio implements OnInit {
         this.currentPage = res.current_page;
         this.lastPage = res.last_page;
         this.loading = false;
+        this.from = res.from;
+        this.to = res.to;
+        this.totalItems = res.total;
+                this.perPage = res.per_page;
+
       },
       error: () => {
         Swal.fire('Error!', 'Failed to load portfolios.', 'error');

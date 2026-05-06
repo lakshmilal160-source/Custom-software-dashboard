@@ -8,11 +8,12 @@
               <h4 class="card-title mb-0">Contact Messages</h4>
             </div>
 
-             <div class="card-body pt-0">
+            <div class="card-body pt-0">
               <div class="table-responsive">
                 <table class="table table-striped mb-0">
                   <thead class="bg-black">
                     <tr>
+                      <td>#</td>
                       <th>Name</th>
                       <th>Email</th>
                       <th>Phone</th>
@@ -23,71 +24,71 @@
                   </thead>
                   <tbody>
 
-                    <tr *ngIf="contacts.length === 0 && !loading">
+                    @if (contacts.length === 0 && !loading) {
+                    <tr>
                       <td colspan="6" class="text-center text-muted py-4">
                         <i class="las la-tools fs-2"></i> No contact messages available.
                       </td>
                     </tr>
+                    }
 
 
-                    <tr *ngFor="let contact of contacts"
-                    [class.table-secondary]="contact.status"
-                    [style.opacity]="contact.status ? 0.6 : 1">
-                    <td>{{ contact.name }}</td>
-                    <td>{{ contact.email }}</td>
-                    <td>{{ contact.phone }}</td>
-                    <td>{{ contact.message }}</td>
-                    <td>
-                      <span class="badge" [class.bg-success]="contact.status" [class.bg-danger]="!contact.status">
-                        {{ contact.status ? 'Read' : 'Unread' }}
-                      </span>
-                    </td>
-                    <td class="text-end">
-                      <button 
-                      class="btn btn-sm btn-blue" 
-                      *ngIf="!contact.status"
-                      (click)="markAsRead(contact)">
-                      Mark as Read
-                    </button>
-                  </td>
-                </tr>
-              </tbody>
-            </table>
+                    @for (contact of contacts; track contact; let i=$index) {
+                    <tr [class.table-secondary]="contact.status" [style.opacity]="contact.status ? 0.6 : 1">
+                      <td>  {{ (currentPage - 1) * perPage + i + 1 }}</td>
+                      <td>{{ contact.name }}</td>
+                      <td>{{ contact.email }}</td>
+                      <td>{{ contact.phone }}</td>
+                      <td>{{ contact.message }}</td>
+                      <td>
+                        <span class="badge" [class.bg-success]="contact.status" [class.bg-danger]="!contact.status">
+                          {{ contact.status ? 'Read' : 'Unread' }}
+                        </span>
+                      </td>
+                      <td class="text-end">
+                        @if (!contact.status) {
+                        <button class="btn btn-sm btn-blue" (click)="markAsRead(contact)">
+                          Mark as Read
+                        </button>
+                        }
+                      </td>
+                    </tr>
+                    }
+                  </tbody>
+                </table>
 
-          </div>
+              </div>
 
-          <!-- Loader -->
-          <div *ngIf="loading" class="text-center my-3">
-            <div class="spinner-border text-primary" role="status">
-              <span class="visually-hidden">Loading...</span>
+              <!-- Loader -->
+              @if (loading) {
+              <div class="text-center my-3">
+                <div class="spinner-border text-primary" role="status">
+                  <span class="visually-hidden">Loading...</span>
+                </div>
+              </div>
+              }
+
+
+              <!-- Pagination -->
+              <div class="d-flex justify-content-between align-items-center mt-3">
+                <button class="btn btn-sm btn-blue" [disabled]="currentPage === 1" (click)="goToPage(currentPage - 1)">
+                  Previous
+                </button>
+
+                <span>
+                  Page {{ currentPage }} of {{ lastPage }} • {{ totalItems }} total items
+                </span>
+                <button class="btn btn-sm btn-blue" [disabled]="currentPage === lastPage"
+                  (click)="goToPage(currentPage + 1)">
+                  Next
+                </button>
+              </div>
+
+
             </div>
           </div>
-
-
-          <!-- Pagination -->
-          <div class="d-flex justify-content-between align-items-center mt-3">
-            <button
-            class="btn btn-sm btn-blue"
-            [disabled]="currentPage === 1"
-            (click)="goToPage(currentPage - 1)">
-            Previous
-          </button>
-
-          <span>Page {{ currentPage }} of {{ lastPage }}</span>
-
-          <button
-          class="btn btn-sm btn-blue"
-          [disabled]="currentPage === lastPage"
-          (click)="goToPage(currentPage + 1)">
-          Next
-        </button>
+        </div>
       </div>
-
-
     </div>
   </div>
-</div>
-</div>
-</div>
-</div>
 </div>

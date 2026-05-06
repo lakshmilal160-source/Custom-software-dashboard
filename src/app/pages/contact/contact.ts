@@ -1,13 +1,13 @@
 import { Component, OnInit } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { CommonModule } from '@angular/common';
+
 import { environment } from '../../environments/environment';
 import Swal from 'sweetalert2';
 
 @Component({
   selector: 'app-contact',
   standalone: true,
-  imports: [CommonModule],
+  imports: [],
   templateUrl: './contact.html',
   styleUrls: ['./contact.css']
 })
@@ -19,8 +19,12 @@ export class Contact implements OnInit {
   currentPage = 1;
   lastPage = 1;
   loading = false;
+  from = 0;
+  to = 0;
+  totalItems = 0;
+  perPage = 0;
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient) { }
 
   ngOnInit(): void {
     this.fetchContacts();
@@ -42,6 +46,10 @@ export class Contact implements OnInit {
         this.currentPage = res.current_page;
         this.lastPage = res.last_page;
         this.loading = false;
+        this.from = res.from;
+        this.to = res.to;
+        this.totalItems = res.total;
+        this.perPage = res.per_page;
       },
       error: () => {
         Swal.fire('Error!', 'Failed to load contact messages.', 'error');
