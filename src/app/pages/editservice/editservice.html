@@ -96,6 +96,60 @@
                           }
                         </div>
 
+                        <!-- SEO Fields -->
+                        <hr class="my-4 text-white">
+                        <h5 class="text-white mb-3">SEO Configuration</h5>
+
+                        <div class="mb-3">
+                          <label for="meta_title" class="form-label text-white">Meta Title</label>
+                          <input
+                            type="text"
+                            id="meta_title"
+                            class="form-control bg-white text-black"
+                            [(ngModel)]="meta_title"
+                            placeholder="Enter SEO meta title" />
+                        </div>
+
+                        <div class="mb-3">
+                          <label for="meta_description" class="form-label text-white">Meta Description</label>
+                          <textarea
+                            id="meta_description"
+                            rows="3"
+                            class="form-control bg-white text-black"
+                            [(ngModel)]="meta_description"
+                            placeholder="Enter SEO meta description"></textarea>
+                        </div>
+
+                        <div class="mb-3">
+                          <label for="canonical_url" class="form-label text-white">Canonical URL</label>
+                          <input
+                            type="text"
+                            id="canonical_url"
+                            class="form-control bg-white text-black"
+                            [(ngModel)]="canonical_url"
+                            placeholder="Enter canonical URL" />
+                        </div>
+
+                        <div class="mb-3">
+                          <label for="og_title" class="form-label text-white">OG Title</label>
+                          <input
+                            type="text"
+                            id="og_title"
+                            class="form-control bg-white text-black"
+                            [(ngModel)]="og_title"
+                            placeholder="Enter OpenGraph title" />
+                        </div>
+
+                        <div class="mb-3">
+                          <label for="og_description" class="form-label text-white">OG Description</label>
+                          <textarea
+                            id="og_description"
+                            rows="3"
+                            class="form-control bg-white text-black"
+                            [(ngModel)]="og_description"
+                            placeholder="Enter OpenGraph description"></textarea>
+                        </div>
+
                         <!-- Update Button -->
                         <div class="mt-4 text-end">
                           <button class="btn btn-blue" (click)="updateService()">Update

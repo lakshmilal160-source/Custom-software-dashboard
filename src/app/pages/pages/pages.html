@@ -1,0 +1,72 @@
+<div class="page-wrapper">
+  <div class="page-content">
+    <div class="container-xxl mt-3">
+      <div class="row justify-content-center">
+        <div class="col-md-12 col-lg-12">
+          <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+              <h4 class="card-title mb-0">Pages (SEO Management)</h4>
+              <a class="btn btn-sm btn-blue" [routerLink]="['/addpage']">
+                <i class="las la-plus"></i> Add Page
+              </a>
+            </div>
+
+            <div class="card-body pt-0">
+              <div class="table-responsive">
+                <table class="table table-striped mb-0">
+                  <thead class="bg-black">
+                    <tr>
+                      <th>#</th>
+                      <th>Name</th>
+                      <th>Slug</th>
+                      <th>Meta Title</th>
+                      <th>Canonical URL</th>
+                      <th>OG Title</th>
+                      <th class="text-end">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    @if (pages.length === 0 && !loading) {
+                    <tr>
+                      <td colspan="7" class="text-center text-muted py-4">
+                        No pages are available.
+                      </td>
+                    </tr>
+                    }
+
+                    @for (page of pages; track page.id; let i=$index) {
+                    <tr>
+                      <td>{{ i + 1 }}</td>
+                      <td>{{ page.name }}</td>
+                      <td><code>{{ page.slug }}</code></td>
+                      <td>{{ page.meta_title || '-' }}</td>
+                      <td>{{ page.canonical_url || '-' }}</td>
+                      <td>{{ page.og_title || '-' }}</td>
+                      <td class="text-end">
+                        <a class="btn btn-sm btn-blue me-2" [routerLink]="['/editpage', page.id]">
+                          <i class="las la-pen"></i> Edit
+                        </a>
+                        <button class="btn btn-sm btn-danger" (click)="deletePage(page.id)">
+                          <i class="las la-trash-alt"></i> Delete
+                        </button>
+                      </td>
+                    </tr>
+                    }
+                  </tbody>
+                </table>
+              </div>
+
+              @if (loading) {
+              <div class="text-center my-3">
+                <div class="spinner-border text-primary" role="status">
+                  <span class="visually-hidden">Loading...</span>
+                </div>
+              </div>
+              }
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

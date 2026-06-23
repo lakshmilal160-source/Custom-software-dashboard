@@ -34,6 +34,21 @@ export const routes: Routes = [
     loadComponent: () => import('./pages/testimonials/testimonials').then(m => m.Testimonials),
     canActivate: [authGuard]
   },
+  {
+    path: 'pages',
+    loadComponent: () => import('./pages/pages/pages').then(m => m.Pages),
+    canActivate: [authGuard]
+  },
+  {
+    path: 'addpage',
+    loadComponent: () => import('./pages/addpage/addpage').then(m => m.Addpage),
+    canActivate: [authGuard]
+  },
+  {
+    path: 'editpage/:id',
+    loadComponent: () => import('./pages/editpage/editpage').then(m => m.Editpage),
+    canActivate: [authGuard]
+  },
 
   {
     path: 'addservice',

@@ -25,6 +25,11 @@ export class Editservice implements OnInit, OnDestroy {
   selectedImage: File | null = null;
   iconPreview: string | null = null;
   selectedIcon: File | null = null;
+  meta_title = '';
+  meta_description = '';
+  canonical_url = '';
+  og_title = '';
+  og_description = '';
 
   loading = false;
   showSuccess = false;
@@ -62,6 +67,11 @@ export class Editservice implements OnInit, OnDestroy {
           this.htmlContent = res.content || '';
           this.imagePreview = res.image_url ? environment.assetsUrl + res.image_url : null;
           this.iconPreview = res.icon_url ? environment.assetsUrl + res.icon_url : null;
+          this.meta_title = res.meta_title || '';
+          this.meta_description = res.meta_description || '';
+          this.canonical_url = res.canonical_url || '';
+          this.og_title = res.og_title || '';
+          this.og_description = res.og_description || '';
         },
         error: (err) => {
           console.error('Error fetching service:', err);
@@ -118,12 +128,17 @@ removeIcon(): void {
     formData.append('title', this.heading);
     formData.append('content', this.htmlContent);
     if (this.selectedIcon) {
-  formData.append('icon', this.selectedIcon);
-}
+      formData.append('icon', this.selectedIcon);
+    }
 
     if (this.selectedImage) {
       formData.append('image', this.selectedImage);
     }
+    formData.append('meta_title', this.meta_title);
+    formData.append('meta_description', this.meta_description);
+    formData.append('canonical_url', this.canonical_url);
+    formData.append('og_title', this.og_title);
+    formData.append('og_description', this.og_description);
 
     this.http.post<any>(`${environment.apiUrl}/services/${this.serviceId}`, formData, { headers })
       .subscribe({

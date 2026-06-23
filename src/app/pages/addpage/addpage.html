@@ -1,0 +1,117 @@
+<div class="page-wrapper">
+  <div class="page-content">
+    <div class="container-xxl">
+      <div class="row justify-content-center">
+        <div class="col-md-12 col-lg-12">
+          <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+              <h4 class="card-title mb-0">Add Page</h4>
+            </div>
+
+            <div class="card-body pt-0">
+              <!-- Name Input -->
+              <div class="mb-3">
+                <label for="name" class="form-label">Page Name</label>
+                <input
+                  type="text"
+                  id="name"
+                  class="form-control bg-white text-black"
+                  [(ngModel)]="formData.name"
+                  placeholder="Enter page name (e.g. Home, About Us)"
+                />
+              </div>
+
+
+
+              <!-- Meta Title -->
+              <div class="mb-3">
+                <label for="meta_title" class="form-label">Meta Title</label>
+                <input
+                  type="text"
+                  id="meta_title"
+                  class="form-control bg-white text-black"
+                  [(ngModel)]="formData.meta_title"
+                  placeholder="Enter SEO meta title"
+                />
+              </div>
+
+              <!-- Meta Description -->
+              <div class="mb-3">
+                <label for="meta_description" class="form-label">Meta Description</label>
+                <textarea
+                  id="meta_description"
+                  rows="3"
+                  class="form-control bg-white text-black"
+                  [(ngModel)]="formData.meta_description"
+                  placeholder="Enter SEO meta description"
+                ></textarea>
+              </div>
+
+              <!-- Canonical URL -->
+              <div class="mb-3">
+                <label for="canonical_url" class="form-label">Canonical URL</label>
+                <input
+                  type="text"
+                  id="canonical_url"
+                  class="form-control bg-white text-black"
+                  [(ngModel)]="formData.canonical_url"
+                  placeholder="Enter canonical URL (e.g. https://example.com/about)"
+                />
+              </div>
+
+              <!-- OG Title -->
+              <div class="mb-3">
+                <label for="og_title" class="form-label">OG Title (OpenGraph)</label>
+                <input
+                  type="text"
+                  id="og_title"
+                  class="form-control bg-white text-black"
+                  [(ngModel)]="formData.og_title"
+                  placeholder="Enter OpenGraph title"
+                />
+              </div>
+
+              <!-- OG Description -->
+              <div class="mb-3">
+                <label for="og_description" class="form-label">OG Description (OpenGraph)</label>
+                <textarea
+                  id="og_description"
+                  rows="3"
+                  class="form-control bg-white text-black"
+                  [(ngModel)]="formData.og_description"
+                  placeholder="Enter OpenGraph description"
+                ></textarea>
+              </div>
+
+              <!-- Submit Button -->
+              <div class="mt-4 text-end">
+                <button class="btn btn-blue" (click)="submitPage()">Submit Page</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Loader -->
+@if (loading) {
+  <div class="text-center my-3">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Loading...</span>
+    </div>
+  </div>
+}
+
+<!-- Success Toast -->
+@if (showSuccess) {
+  <div class="toast align-items-center text-white bg-success border-0 show position-fixed bottom-0 end-0 m-3" role="alert">
+    <div class="d-flex">
+      <div class="toast-body">
+        ✅ Page and SEO parameters added successfully!
+      </div>
+      <button type="button" class="btn-close btn-close-white me-2 m-auto" (click)="showSuccess = false"></button>
+    </div>
+  </div>
+}

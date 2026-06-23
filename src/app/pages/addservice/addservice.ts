@@ -24,7 +24,11 @@ export class Addservice implements OnInit, OnDestroy {
   selectedFile: File | null = null;
   iconPreview: string | null = null;
   selectedIcon: File | null = null;
-
+  meta_title = '';
+  meta_description = '';
+  canonical_url = '';
+  og_title = '';
+  og_description = '';
 
   loading = false;
   showSuccess = false;
@@ -133,6 +137,11 @@ export class Addservice implements OnInit, OnDestroy {
     if (this.selectedIcon) {
       formData.append('icon', this.selectedIcon);
     }
+    formData.append('meta_title', this.meta_title);
+    formData.append('meta_description', this.meta_description);
+    formData.append('canonical_url', this.canonical_url);
+    formData.append('og_title', this.og_title);
+    formData.append('og_description', this.og_description);
 
     const headers = new HttpHeaders({
       Authorization: `Bearer ${token}`
@@ -149,6 +158,11 @@ export class Addservice implements OnInit, OnDestroy {
           // Reset form
           this.heading = '';
           this.htmlContent = '';
+          this.meta_title = '';
+          this.meta_description = '';
+          this.canonical_url = '';
+          this.og_title = '';
+          this.og_description = '';
           this.removeImage();
 
           setTimeout(() => {
